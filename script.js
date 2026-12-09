@@ -22,7 +22,7 @@ function load(i,autoplay=true){if(!tracks.length)return;current=(i+tracks.length
 function next(){if(shuffle&&tracks.length>1)load(current+1+Math.floor(Math.random()*(tracks.length-1)));else load(current+1);}
 function ended(){if(repeat)load(current);else next();}
 function unavailable(text){failed=true;state('UNAVAILABLE');notice(text);}
-function toggle(){if(!tracks.length)return;if(ytMode){if(!ready){notice('YouTube is not ready. You can use Watch on YouTube instead.');return;}if(failed){load(current);return;}if(playing)player.pauseVideo();else player.playVideo();}else{if(failed){load(current);return;}if(video.paused)video.play().catch(()=>state('PRESS PLAY'));else video.pause();}}
+function toggle(){if(!tracks.length)return;if(ytMode){if(!ready){notice('Connecting to YouTube…');return;}if(failed){load(current);return;}if(playing)player.pauseVideo();else player.playVideo();}else{if(failed){load(current);return;}if(video.paused)video.play().catch(()=>state('PRESS PLAY'));else video.pause();}}
 
 function reveal(start, showStage=true){
  const intro=$('intro'), stage=$('cinemaStage');
@@ -40,7 +40,7 @@ if(tracks.length){$('toggle').onclick=$('artPlay').onclick=toggle;$('prev').oncl
 if(ytMode){
  $('watchExternal').hidden=false;$('watchExternal').onclick=()=>openLink('https://www.youtube.com/watch?v='+tracks[current].youtubeId);
  document.body.classList.add('youtube-mode');
- function startCinema(){const mount=document.createElement('iframe');mount.id='ytPlayer';mount.title='Official YouTube music video';mount.referrerPolicy='strict-origin-when-cross-origin';mount.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';mount.allowFullscreen=true;const params=new URLSearchParams({enablejsapi:'1',origin:location.origin,controls:'1',playsinline:'1',rel:'0',autoplay:'0'});mount.src='https://www.youtube.com/embed/'+tracks[current].youtubeId+'?'+params.toString();$('videoMount').append(mount);
+ function startCinema(){const mount=document.createElement('iframe');mount.id='ytPlayer';mount.title='Official YouTube music video';mount.referrerPolicy='strict-origin-when-cross-origin';mount.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';mount.allowFullscreen=true;const params=new URLSearchParams({enablejsapi:'1',origin:location.origin,controls:'0',disablekb:'1',fs:'0',playsinline:'1',rel:'0',autoplay:'0'});mount.src='https://www.youtube.com/embed/'+tracks[current].youtubeId+'?'+params.toString();$('videoMount').append(mount);
  load(current,cfg.autoplay!==false);
  window.onYouTubeIframeAPIReady=()=>{player=new YT.Player('ytPlayer',{events:{onReady:()=>{ready=true;updateVolume();load(current,requested);},onStateChange:e=>{if(e.data===1){failed=false;notice('');state('NOW PLAYING',true);}else if(e.data===2)state('PAUSED');else if(e.data===0)ended();else if(e.data===3)state('BUFFERING');else if(e.data===5)state('PRESS PLAY');},onAutoplayBlocked:()=>{state('PRESS PLAY');notice('Press play to start the music.');},onError:e=>unavailable('YouTube playback unavailable (error '+e.data+'). Try another track or Watch on YouTube.')}});};
  const api=document.createElement('script');api.src='https://www.youtube.com/iframe_api';api.onerror=()=>unavailable('YouTube could not connect.');document.head.append(api);setTimeout(()=>{if(!ready)unavailable('YouTube could not initialize in this loading screen.');},12000);}
