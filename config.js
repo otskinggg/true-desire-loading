@@ -1,5 +1,5 @@
 window.TRUE_CONFIG = {
-  source: 'youtube', // 'local' = edge-to-edge, authorized video files or HTTPS video URLs
+  source: 'local', // 'local' = edge-to-edge, authorized video files or HTTPS video URLs
   autoplay: true,
   youtubeCinemaOnStart: false, // Optional: fill viewport with YouTube only; hides our UI. Escape may be intercepted by FiveM or the iframe.
   volume: 30,
@@ -8,9 +8,7 @@ window.TRUE_CONFIG = {
   discord: '',
   tebex: '',
   tracks: [
-    {title:'Mainstay',artist:'Rod Wave ft. Luv Von',youtubeId:'L-kL_BGwYlM',file:''},
-    {title:'Cream Soda',artist:'Quando Rondo',youtubeId:'IJykscfd3-o',file:''},
-    {title:'BANKS HOUSE',artist:'Fatt Smaxk',youtubeId:'uXZRPKTB9Hg',file:''},
+    {title:'December',artist:'Rod Wave',file:'media/december.webm'},
   ],
   announcements: [
     {title:'Welcome to True Desire RP',body:'A new city. A new story. Make it yours.',image:'logo.png',label:'Welcome'},

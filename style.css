@@ -10,3 +10,6 @@ body.youtube-mode.cinema-mode .interface *{pointer-events:none!important;}
 body.youtube-mode.cinema-mode #ytMount,body.youtube-mode.cinema-mode #ytPlayer{width:100%;height:100%;border:0;display:block;}
 body.local-mode #cinema{display:none;}
 body.youtube-mode .music{width:clamp(220px,17vw,290px)}
+
+/* Direct media is truly edge-to-edge, no reserved header/footer rails. */
+body.local-mode .media-stage{inset:0;width:100vw;height:100vh}body.local-mode .media-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}body.local-mode .interface{pointer-events:none}body.local-mode .interface button,body.local-mode .interface input,body.local-mode .queue{pointer-events:auto}body.local-mode .intro{background:transparent}body.local-mode .media-stage{animation:reveal .6s ease-out}@keyframes reveal{from{opacity:0}to{opacity:1}}
