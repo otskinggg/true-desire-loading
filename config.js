@@ -1,17 +1,19 @@
 window.TRUE_CONFIG = {
-  volume: 0.30,
-  introHoldMs: 1500, // Logo floats before sinking
-  introSinkMs: 1000, // Reveal duration
-  autoplay: true, // If blocked, press Play
+  source: 'youtube', // 'local' = edge-to-edge, authorized video files or HTTPS video URLs
+  autoplay: true,
+  volume: 30,
+  introHoldMs: 1800,
+  christmasCountdown: true,
   discord: '',
   tebex: '',
-  poster: '',
-  backgroundVideo: '', // Optional licensed silent background: media/city.webm
-  // youtube = official visible embeds; local = licensed files as full-screen videos.
-  source: 'youtube',
   tracks: [
-    {title:'Mainstay',artist:'Rod Wave ft. Luv Von',youtubeId:'L-kL_BGwYlM',file:'media/mainstay.webm'},
-    {title:'Cream Soda',artist:'Quando Rondo',youtubeId:'IJykscfd3-o',file:'media/cream_soda.webm'},
-    {title:'BANKS HOUSE',artist:'Fatt Smaxk',youtubeId:'uXZRPKTB9Hg',file:'media/banks_house.webm'},
+    {title:'Mainstay',artist:'Rod Wave ft. Luv Von',youtubeId:'L-kL_BGwYlM',file:''},
+    {title:'Cream Soda',artist:'Quando Rondo',youtubeId:'IJykscfd3-o',file:''},
+    {title:'BANKS HOUSE',artist:'Fatt Smaxk',youtubeId:'uXZRPKTB9Hg',file:''},
   ],
+  announcements: [
+    {title:'Welcome to True Desire RP',body:'A new city. A new story. Make it yours.',image:'logo.png',label:'Welcome'},
+    {title:'Winter in True Desire',body:'Enjoy our holiday soundtrack and winter-themed loading screen.',image:'logo.png',label:'Seasonal update'},
+    {title:'Building TrueCore',body:'Our original custom framework is currently in development.',image:'logo.png',label:'City news'},
+  ]
 };
