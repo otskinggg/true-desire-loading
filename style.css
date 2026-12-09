@@ -2,3 +2,11 @@
 /* YouTube is an unobstructed player, not an overlay background. Reserve separate UI rails. */
 body.youtube-mode .shade,body.youtube-mode #snow{display:none}body.youtube-mode .interface{pointer-events:none}body.youtube-mode .interface button,body.youtube-mode .interface input,body.youtube-mode .queue{pointer-events:auto}body.youtube-mode .media-stage{top:25vh;bottom:17vh;left:0;right:0}body.youtube-mode .top{top:1.7vh}body.youtube-mode .brand{height:10vh;width:clamp(120px,14vw,240px)}body.youtube-mode .welcome p{font-size:.82em;margin:.1vh 0 .65vh}body.youtube-mode .links button{padding:.55em .9em}body.youtube-mode .bottom{bottom:2.3vh}body.youtube-mode .bottom-row{margin-bottom:1vh}body.youtube-mode .announcement{padding:.5em;max-height:12vh}body.youtube-mode .announcement img{height:8vh}body.youtube-mode .ann-content p{font-size:.73em;margin:.35em 0}body.youtube-mode .music .queue{top:0;right:calc(100% + 8px);width:clamp(180px,16vw,250px);max-height:22vh;overflow:auto}body.youtube-mode .music #notice{max-height:3em;overflow:auto}body.youtube-mode .queue[hidden]{display:none}
 @media(max-height:760px){body.youtube-mode .media-stage{top:27vh;bottom:19vh}body.youtube-mode .announcement{max-height:14vh}.ann-content p{margin:.25em 0}.ann-controls button{height:18px;width:18px}.volume{margin:7px 0}.countdown{padding:.5em}.digits div{padding:.4em .5em}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Full-viewport YouTube mode: leave the embedded player unobstructed. */
+body.youtube-mode.cinema-mode .media-stage{inset:0;width:100vw;height:100vh;}
+body.youtube-mode.cinema-mode .interface{visibility:hidden;pointer-events:none;}
+body.youtube-mode.cinema-mode .interface *{pointer-events:none!important;}
+body.youtube-mode.cinema-mode #ytMount,body.youtube-mode.cinema-mode #ytPlayer{width:100%;height:100%;border:0;display:block;}
+body.local-mode #cinema{display:none;}
+body.youtube-mode .music{width:clamp(220px,17vw,290px)}

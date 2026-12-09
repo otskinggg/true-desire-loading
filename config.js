@@ -1,6 +1,7 @@
 window.TRUE_CONFIG = {
   source: 'youtube', // 'local' = edge-to-edge, authorized video files or HTTPS video URLs
   autoplay: true,
+  youtubeCinemaOnStart: false, // Optional: fill viewport with YouTube only; hides our UI. Escape may be intercepted by FiveM or the iframe.
   volume: 30,
   introHoldMs: 1800,
   christmasCountdown: true,
