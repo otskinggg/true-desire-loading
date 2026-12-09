@@ -19,3 +19,31 @@ footer{position:absolute;bottom:5vh;left:30vw;right:30vw;text-align:center}.load
 
 /* Keep the official video and its controls fully visible and unobstructed. */
 .art.youtube{height:clamp(200px,25vh,290px);min-height:200px;border-radius:0;flex:none;overflow:visible}.art.youtube iframe{min-width:200px;min-height:200px}.layout{grid-template-columns:minmax(254px,26vw) minmax(0,1fr) minmax(200px,22vw)}@media(max-width:800px){html,body{height:auto;min-height:100%;overflow:auto}.layout{position:relative;inset:auto;margin:80px 16px 24px;grid-template-columns:1fr}.player{max-height:none;min-height:0}.right{grid-template-columns:1fr}.logo{max-width:400px}.art.youtube{height:240px}footer{position:relative;inset:auto;margin:20px 16px 30px}}
+
+/* V0.7 — cinematic logo reveal. Official YouTube iframe has its own space;
+   no overlays, clipping, duplicate players, or obscured controls. */
+@media(min-width:801px){
+ .layout{inset:8vh 2vw 17vh;grid-template-columns:minmax(210px,19vw) minmax(0,1fr) minmax(175px,16vw);gap:1.5vw;align-items:center}
+ .player{min-height:0;max-height:74vh;gap:8px;padding:clamp(9px,1vw,16px)}
+ .player .art{height:clamp(78px,15vh,160px);min-height:0}
+ .player .art-label{font-size:.55em;letter-spacing:.08em}
+ .player .art-play{width:34px;height:34px;flex:none}
+ .player .art-overlay{left:9px;right:9px;bottom:9px}
+ .playlist{max-height:17vh}.track-row{padding:6px}.track-row .cover{width:29px;height:29px}
+ .right .panel{padding:12px}.right .link{min-height:65px;gap:8px}.right .link svg{width:25px}
+ footer{left:26vw;right:23vw;bottom:4vh}
+}
+.cinema{width:100%;min-width:0;position:relative;display:grid;place-items:center;min-height:200px}
+.intro{width:100%;height:clamp(230px,52vh,630px);display:grid;place-items:center;overflow:visible}
+.intro-logo{width:100%;display:grid;place-items:center;transform-origin:center;will-change:transform,opacity}
+.intro-logo .logo{width:min(100%,53vh,720px);filter:drop-shadow(0 0 32px #2589ff80)}
+.intro.sinking .intro-logo{animation:logoSink var(--sink-ms,1000ms) cubic-bezier(.48,.03,.31,1) forwards}
+@keyframes logoSink{0%{transform:translateY(0) scale(1);opacity:1}38%{opacity:1;transform:translateY(13px) scale(.98)}100%{transform:translateY(125px) scale(.68);opacity:0}}
+.cinema-stage{width:100%;aspect-ratio:16/9;min-height:200px;max-height:70vh;background:#000;border-radius:0;box-shadow:0 0 0 1px #6997c34d,0 18px 60px #0009;overflow:visible}
+#videoMount,#videoMount iframe{display:block;width:100%;height:100%;min-height:200px;border:0}
+.youtube-mode .art{background-color:#101a29}.youtube-mode .art-shade{background:linear-gradient(0deg,#0009,transparent 60%)}
+.youtube-mode .art-label{letter-spacing:.05em}.youtube-mode .shade,.youtube-mode .grain{pointer-events:none}
+.local-mode.revealed .cinema{visibility:hidden}
+@media(max-height:650px) and (min-width:801px){.layout{inset:6vh 2vw 17vh}.player{max-height:75vh}.player .art{height:12vh}.playlist{max-height:13vh}.right .link{min-height:55px}.right .server-note{display:none}.controls-row button{padding:5px}.intro{height:42vh}.intro-logo .logo{width:min(100%,48vh)}}
+@media(max-width:800px){.layout{display:flex;flex-direction:column;align-items:stretch}.cinema{order:-1}.intro{height:clamp(220px,42vh,420px)}.intro-logo .logo{width:min(100%,350px)}.cinema-stage{min-height:200px;max-height:none}.player .art{height:150px}.right{grid-template-columns:1fr}.player{min-height:0}}
+@media(prefers-reduced-motion:reduce){.intro.sinking .intro-logo{animation:none;opacity:0}}

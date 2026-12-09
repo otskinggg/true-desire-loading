@@ -1,5 +1,8 @@
 window.TRUE_CONFIG = {
   volume: 0.30,
+  introHoldMs: 1500, // Logo floats before sinking
+  introSinkMs: 1000, // Reveal duration
+  autoplay: true, // If blocked, press Play
   discord: '',
   tebex: '',
   poster: '',
