@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin"><title>True Desire RP</title><link rel="stylesheet" href="style.css"></head><body>
+<div id="backdrop"></div><video id="video" playsinline preload="metadata"></video><div class="shade"></div><div class="grain"></div>
+<header><div class="brand"><span class="brand-mark">T<span>D</span></span><span>JOINING TRUE DESIRE RP</span></div></header>
+<div class="layout">
+<aside class="panel player">
+  <div class="panel-head"><span class="wave">▂▅▇▃</span><b>Music player</b><span class="pill" id="musicState">STANDBY</span></div>
+  <div class="art" id="art"><div class="art-shade"></div><div class="art-overlay"><span class="art-label">TRUE DESIRE SOUNDTRACK</span><button id="artPlay" class="art-play" aria-label="Play or pause">▶</button></div></div>
+  <div id="mediaNotice" class="media-notice" hidden></div><button id="watchExternal" class="watch-external" hidden>Watch on YouTube ↗</button><div class="song-info"><div><strong id="song">No tracks added</strong><small id="artist">Your city. Your soundtrack.</small></div><span class="music-note">♫</span></div>
+  <div class="seek-wrap"><input type="range" id="seek" min="0" max="100" value="0" step="0.1" aria-label="Track position"><div class="times"><span id="elapsed">0:00</span><span id="duration">0:00</span></div></div>
+  <div class="controls-row"><button id="shuffle" aria-label="Shuffle" title="Shuffle">⤨</button><button id="prev" aria-label="Previous track" title="Previous track">Ⅰ◀</button><button id="toggle" class="play" aria-label="Play or pause">▶</button><button id="next" aria-label="Next track" title="Next track">▶Ⅰ</button><button id="repeat" aria-label="Repeat track" title="Repeat track">↻</button></div>
+  <div class="volume-card"><div class="volume"><button id="mute" aria-label="Mute or unmute" title="Mute or unmute">◖))</button><input type="range" id="volume" min="0" max="1" step="0.01" value="0.3" aria-label="Volume"><span id="volumeText">30%</span></div></div>
+  <div class="playlist-head"><span>Queue</span><small id="trackCount">0 tracks</small></div>
+  <select id="trackSelect" aria-label="Select song"><option>No tracks configured</option></select>
+  <div id="playlist" class="playlist"><div class="empty">Add your music videos in config.js.</div></div>
+</aside>
+<main>
+  <img class="logo" src="logo.png" alt="True Desire RP">
+</main>
+<aside class="right">
+  <button class="panel link" id="discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.7 5.4a18 18 0 0 0-4.4-1.3l-.5 1a16 16 0 0 0-5.6 0l-.5-1a18 18 0 0 0-4.4 1.3C1.5 9.5.8 13.5 1.2 17.5a18 18 0 0 0 5.4 2.7l1.2-2a11 11 0 0 1-1.7-.8l.4-.3c3.6 1.6 7.5 1.6 11 0l.4.3a11 11 0 0 1-1.7.8l1.2 2a18 18 0 0 0 5.4-2.7c.5-4.6-.8-8.5-3.1-12.1ZM8.4 15.2c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm7.2 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg><span><b>Join Our Community</b><small id="discordText">Connect, chat and stay updated.</small></span><span class="arrow">›</span></button>
+  <button class="panel link" id="tebex"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 3h3l3 12h12l2-9H6M9 15l-1 3h12"/><circle cx="9" cy="21" r="1"/><circle cx="19" cy="21" r="1"/></svg><span><b>Tebex Store</b><small id="tebexText">Support the city and explore extras.</small></span><span class="arrow">›</span></button>
+  <div class="panel server"><div class="panel-head"><span class="wave">▤</span><b>Server information</b><span class="pill"><span class="dot"></span> JOINING</span></div><div class="stats"><div><small>Framework</small><b>TrueCore*</b></div><div><small>Status</small><b>Private build</b></div></div><div class="server-note">*Custom framework in development.</div></div>
+</aside>
+</div>
+<footer><div class="loading-label">Loading into <strong>True Desire RP</strong>...</div><div class="progress-shell" role="progressbar" aria-label="Loading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressShell"><div id="progress"></div><span id="percent">0%</span></div><div class="loading-sub"><span class="spinner"></span><span id="tip">Preparing your city experience...</span></div></footer><script src="config.js"></script><script src="script.js"></script></body></html>
